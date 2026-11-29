@@ -622,6 +622,11 @@ tuigreet --mock
 
 `GREETD_SOCK` does not need to be set in this mode.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and pull
+request guidelines.
+
 ## Running the tests
 
 Tests from the default features should run without any special consideration by
