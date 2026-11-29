@@ -62,6 +62,7 @@ jobs:
         with:
           toolchain: stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        if: inputs.checkout-ref == ''
       - name: Build workspace and all targets
         env:
           PROFILE: ${{ matrix.profile }}
@@ -85,6 +86,7 @@ jobs:
           toolchain: stable
           components: clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        if: inputs.checkout-ref == ''
       - name: Lint debug and release targets
         run: |
           cargo clippy --locked --workspace --all-targets -- -D warnings
@@ -101,6 +103,7 @@ jobs:
         with:
           toolchain: 1.95.0
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        if: inputs.checkout-ref == ''
       - name: Check minimum supported Rust version
         run: cargo check --locked --workspace --all-targets
 
@@ -118,6 +121,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libnss-wrapper
 
       - name: Cache Rust dependencies
+        if: inputs.checkout-ref == ''
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: Test workspace and NSS integration
@@ -150,6 +154,7 @@ jobs:
         with:
           toolchain: stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        if: inputs.checkout-ref == ''
       - name: Verify source archives and packaged localization
         run: |
           cargo package --workspace --locked
